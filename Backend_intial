@@ -1,0 +1,178 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+const schema = z.object({
+  PORT: z.coerce.number().default(4000),
+  WEB_ORIGIN: z.string().url(),
+
+  DB_HOST: z.string(),
+  DB_PORT: z.coerce.number().default(3306),
+  DB_USER: z.string(),
+  DB_PASSWORD: z.string(),
+  DB_NAME: z.string(),
+
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.string().default('1h'),
+
+  OTP_SECRET: z.string().min(32),
+
+  SMTP_HOST: z.string(),
+  SMTP_PORT: z.coerce.number().default(587),
+  SMTP_USER: z.string(),
+  SMTP_PASS: z.string(),
+  MAIL_FROM: z.string()
+});
+
+export const env = schema.parse(process.env);
+
+
+
+
+
+import { Sequelize } from 'sequelize';
+import { env } from './env.js';
+
+export const sequelize = new Sequelize(
+  env.DB_NAME,
+  env.DB_USER,
+  env.DB_PASSWORD,
+  {
+    host: env.DB_HOST,
+    port: env.DB_PORT,
+    dialect: 'mysql',
+    logging: false,
+    timezone: '+00:00',
+
+    dialectOptions: {
+      supportBigNumbers: true,
+      bigNumberStrings: false
+    },
+
+    pool: {
+      max: 10,
+      min: 0,
+      acquire: 30000,
+      idle: 10000
+    }
+  }
+);
+
+
+
+
+
+export class AppError extends Error {
+  constructor(
+    public status: number,
+    message: string
+  ) {
+    super(message);
+    this.name = 'AppError';
+  }
+}
+
+
+
+
+
+import type { ErrorRequestHandler } from 'express';
+import { AppError } from '../lib/errors.js';
+
+export const errorHandler: ErrorRequestHandler = (
+  err,
+  _req,
+  res,
+  _next
+) => {
+  if (err instanceof AppError) {
+    return res.status(err.status).json({
+      message: err.message
+    });
+  }
+
+  console.error(err);
+
+  return res.status(500).json({
+    message: 'Something went wrong'
+  });
+};
+
+
+
+
+
+
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+
+import { env } from './config/env.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
+export const app = express();
+
+app.use(helmet());
+
+app.use(
+  cors({
+    origin: env.WEB_ORIGIN
+  })
+);
+
+app.use(express.json());
+
+app.get('/', (_req, res) => {
+  res.json({
+    message: 'Welcome to Prime Books API',
+    status: 'Running'
+  });
+});
+
+app.get('/health', async (_req, res) => {
+  res.json({
+    status: 'OK',
+    application: 'Prime Books'
+  });
+});
+
+app.use(errorHandler);
+
+
+
+
+
+
+
+import { app } from './app.js';
+import { env } from './config/env.js';
+import { sequelize } from './config/database.js';
+
+const startServer = async () => {
+  try {
+    await sequelize.authenticate();
+
+    console.log('MySQL connected successfully');
+
+    app.listen(env.PORT, () => {
+      console.log(
+        `Prime Books API running at http://localhost:${env.PORT}`
+      );
+    });
+  } catch (error) {
+    console.error('Server startup failed:', error);
+    process.exit(1);
+  }
+};
+
+startServer();
+
+
+
+
+
+
+
+
+
+
+
