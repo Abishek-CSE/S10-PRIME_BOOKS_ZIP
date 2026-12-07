@@ -431,6 +431,50 @@ export async function down({
 
 
 
+import { Umzug, SequelizeStorage } from 'umzug';
+import { sequelize } from '../config/database.js';
+import type { QueryInterface } from 'sequelize';
+
+const migrator = new Umzug<QueryInterface>({
+  migrations: {
+    glob: 'migrations/*.ts'
+  },
+
+  context: sequelize.getQueryInterface(),
+
+  storage: new SequelizeStorage({
+    sequelize,
+    tableName: 'SequelizeMeta'
+  }),
+
+  logger: console
+});
+
+const runMigrations = async () => {
+  try {
+    await sequelize.authenticate();
+
+    console.log('Database connected');
+
+    await migrator.up();
+
+    console.log('All migrations completed successfully');
+  } catch (error) {
+    console.error('Migration failed:', error);
+    process.exitCode = 1;
+  } finally {
+    await sequelize.close();
+  }
+};
+
+runMigrations();
+
+
+
+
+
+
+
 
 
 
