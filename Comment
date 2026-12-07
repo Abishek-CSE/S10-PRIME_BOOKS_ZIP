@@ -1,0 +1,3 @@
+npm install express cors helmet express-rate-limit zod jsonwebtoken bcryptjs nodemailer sequelize mysql2 umzug dotenv
+
+npm install -D typescript tsx @types/node @types/express @types/cors @types/jsonwebtoken @types/bcryptjs @types/nodemailer
