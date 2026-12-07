@@ -1,0 +1,768 @@
+
+import {
+  DataTypes,
+  Model,
+  InferAttributes,
+  InferCreationAttributes,
+  CreationOptional
+} from 'sequelize';
+
+import { sequelize } from '../config/database.js';
+
+export class User extends Model<
+  InferAttributes<User>,
+  InferCreationAttributes<User>
+> {
+  declare id: CreationOptional<number>;
+  declare email: string;
+  declare passwordHash: string;
+  declare name: string;
+  declare phone: string | null;
+  declare failedLogins: CreationOptional<number>;
+  declare lockedUntil: CreationOptional<Date | null>;
+  declare lastLoginAt: CreationOptional<Date | null>;
+}
+
+User.init(
+  {
+    id: {
+      type: DataTypes.BIGINT.UNSIGNED,
+      autoIncrement: true,
+      primaryKey: true
+    },
+
+    email: {
+      type: DataTypes.STRING(190),
+      allowNull: false,
+      unique: true
+    },
+
+    passwordHash: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      field: 'password_hash'
+    },
+
+    name: {
+      type: DataTypes.STRING(150),
+      allowNull: false
+    },
+
+    phone: {
+      type: DataTypes.STRING(30),
+      allowNull: true
+    },
+
+    failedLogins: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
+      field: 'failed_logins'
+    },
+
+    lockedUntil: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      field: 'locked_until'
+    },
+
+    lastLoginAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      field: 'last_login_at'
+    }
+  },
+  {
+    sequelize,
+    tableName: 'users',
+    underscored: true,
+    timestamps: true
+  }
+);
+
+
+
+
+
+
+
+
+
+import {
+  DataTypes,
+  Model,
+  InferAttributes,
+  InferCreationAttributes,
+  CreationOptional
+} from 'sequelize';
+
+import { sequelize } from '../config/database.js';
+
+export class OtpChallenge extends Model<
+  InferAttributes<OtpChallenge>,
+  InferCreationAttributes<OtpChallenge>
+> {
+  declare id: CreationOptional<string>;
+  declare userId: number;
+  declare codeHash: string;
+  declare expiresAt: Date;
+  declare attempts: CreationOptional<number>;
+  declare usedAt: CreationOptional<Date | null>;
+  declare lastSentAt: Date;
+  declare sendCount: CreationOptional<number>;
+}
+
+OtpChallenge.init(
+  {
+    id: {
+      type: DataTypes.UUID,
+      primaryKey: true,
+      defaultValue: DataTypes.UUIDV4
+    },
+
+    userId: {
+      type: DataTypes.BIGINT.UNSIGNED,
+      allowNull: false,
+      field: 'user_id'
+    },
+
+    codeHash: {
+      type: DataTypes.CHAR(64),
+      allowNull: false,
+      field: 'code_hash'
+    },
+
+    expiresAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      field: 'expires_at'
+    },
+
+    attempts: {
+      type: DataTypes.INTEGER,
+      defaultValue: 0
+    },
+
+    usedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      field: 'used_at'
+    },
+
+    lastSentAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      field: 'last_sent_at'
+    },
+
+    sendCount: {
+      type: DataTypes.INTEGER,
+      defaultValue: 1,
+      field: 'send_count'
+    }
+  },
+  {
+    sequelize,
+    tableName: 'otp_challenges',
+    underscored: true,
+    timestamps: false
+  }
+);
+
+
+
+
+
+
+
+
+
+import nodemailer from 'nodemailer';
+import { env } from './env.js';
+
+export const transporter = nodemailer.createTransport({
+  host: env.SMTP_HOST,
+  port: env.SMTP_PORT,
+  secure: env.SMTP_PORT === 465,
+
+  auth: {
+    user: env.SMTP_USER,
+    pass: env.SMTP_PASS
+  }
+});
+
+export const sendOtpMail = async (
+  to: string,
+  name: string,
+  code: string
+) => {
+  await transporter.sendMail({
+    from: env.MAIL_FROM,
+    to,
+
+    subject: 'Your Prime Books sign-in code',
+
+    text: `Hi ${name}, your Prime Books code is ${code}. It expires in 10 minutes.`,
+
+    html: `
+      <div style="font-family:Arial;padding:20px">
+        <h2>Prime Books</h2>
+        <p>Hi ${name},</p>
+        <p>Your sign-in verification code is:</p>
+        <h1 style="letter-spacing:8px">${code}</h1>
+        <p>This code expires in 10 minutes.</p>
+        <p>If this wasn't you, ignore this email.</p>
+      </div>
+    `
+  });
+};
+
+
+
+
+
+
+
+
+
+import crypto from 'node:crypto';
+
+import { env } from '../../config/env.js';
+import { sendOtpMail } from '../../config/mailer.js';
+
+import { OtpChallenge } from '../../models/OtpChallenge.js';
+import { User } from '../../models/User.js';
+
+import { AppError } from '../../lib/errors.js';
+
+const TEN_MINUTES = 10 * 60 * 1000;
+
+const makeCode = () =>
+  String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+
+const hash = (userId: number, code: string) =>
+  crypto
+    .createHmac('sha256', env.OTP_SECRET)
+    .update(`${userId}:${code}`)
+    .digest('hex');
+
+export const sendOtp = async (user: User) => {
+  const code = makeCode();
+
+  const challenge = await OtpChallenge.create({
+    userId: user.id,
+    codeHash: hash(user.id, code),
+    expiresAt: new Date(Date.now() + TEN_MINUTES),
+    lastSentAt: new Date()
+  });
+
+  try {
+    await sendOtpMail(user.email, user.name, code);
+  } catch {
+    await challenge.destroy();
+    throw new AppError(500, 'Unable to send verification email');
+  }
+
+  return challenge.id;
+};
+
+export const resendOtp = async (challengeId: string) => {
+  const challenge = await OtpChallenge.findByPk(challengeId);
+
+  if (!challenge || challenge.usedAt) {
+    throw new AppError(400, 'Start sign-in again');
+  }
+
+  if (Date.now() - challenge.lastSentAt.getTime() < 60000) {
+    throw new AppError(429, 'Wait 60 seconds for a new code');
+  }
+
+  if (challenge.sendCount >= 5) {
+    throw new AppError(429, 'Too many codes. Try again later');
+  }
+
+  const user = await User.findByPk(challenge.userId);
+
+  if (!user) {
+    throw new AppError(400, 'Start sign-in again');
+  }
+
+  const code = makeCode();
+
+  await challenge.update({
+    codeHash: hash(user.id, code),
+    expiresAt: new Date(Date.now() + TEN_MINUTES),
+    attempts: 0,
+    lastSentAt: new Date(),
+    sendCount: challenge.sendCount + 1
+  });
+
+  try {
+    await sendOtpMail(user.email, user.name, code);
+  } catch {
+    throw new AppError(500, 'Unable to send verification email');
+  }
+};
+
+export const verifyOtp = async (
+  challengeId: string,
+  code: string
+) => {
+  const challenge = await OtpChallenge.findByPk(challengeId);
+
+  if (
+    !challenge ||
+    challenge.usedAt ||
+    challenge.expiresAt < new Date()
+  ) {
+    throw new AppError(400, 'Code expired. Sign in again');
+  }
+
+  if (challenge.attempts >= 5) {
+    throw new AppError(429, 'Too many wrong codes. Sign in again');
+  }
+
+  const given = Buffer.from(
+    hash(challenge.userId, code),
+    'hex'
+  );
+
+  const stored = Buffer.from(challenge.codeHash, 'hex');
+
+  if (!crypto.timingSafeEqual(given, stored)) {
+    await challenge.increment('attempts');
+    throw new AppError(400, 'Wrong code');
+  }
+
+  const [used] = await OtpChallenge.update(
+    { usedAt: new Date() },
+    {
+      where: {
+        id: challenge.id,
+        usedAt: null
+      }
+    }
+  );
+
+  if (used !== 1) {
+    throw new AppError(400, 'Code already used');
+  }
+
+  return challenge.userId;
+};
+
+
+
+
+
+
+
+import { z } from 'zod';
+
+export const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8)
+});
+
+export const verifyOtpSchema = z.object({
+  challengeId: z.string().uuid(),
+  code: z.string().regex(
+    /^[0-9]{6}$/,
+    'Enter the 6-digit code'
+  )
+});
+
+export const resendOtpSchema = z.object({
+  challengeId: z.string().uuid()
+});
+
+
+
+
+
+
+
+import type { RequestHandler } from 'express';
+import type { ZodType } from 'zod';
+
+export const validate = (
+  schema: ZodType
+): RequestHandler => {
+  return (req, res, next) => {
+    const result = schema.safeParse(req.body);
+
+    if (!result.success) {
+      return res.status(400).json({
+        message: 'Validation failed',
+        errors: result.error.flatten().fieldErrors
+      });
+    }
+
+    req.body = result.data;
+    next();
+  };
+};
+
+
+
+
+
+
+
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: number;
+      };
+    }
+  }
+}
+
+export {};
+
+
+
+
+
+
+
+
+
+
+
+import type { RequestHandler } from 'express';
+import jwt from 'jsonwebtoken';
+
+import { env } from '../config/env.js';
+
+export const requireAuth: RequestHandler = (
+  req,
+  res,
+  next
+) => {
+  const header = req.header('Authorization');
+
+  if (!header?.startsWith('Bearer ')) {
+    return res.status(401).json({
+      message: 'Sign in required'
+    });
+  }
+
+  try {
+    const payload = jwt.verify(
+      header.slice(7),
+      env.JWT_SECRET
+    ) as jwt.JwtPayload;
+
+    if (!payload.sub || !Number.isSafeInteger(Number(payload.sub))) {
+      return res.status(401).json({
+        message: 'Invalid session'
+      });
+    }
+
+    req.user = {
+      id: Number(payload.sub)
+    };
+
+    next();
+  } catch {
+    res.status(401).json({
+      message: 'Session expired. Sign in again'
+    });
+  }
+};
+
+
+
+
+
+
+
+
+
+
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import type { SignOptions } from 'jsonwebtoken';
+import { QueryTypes } from 'sequelize';
+
+import { env } from '../../config/env.js';
+import { sequelize } from '../../config/database.js';
+
+import { AppError } from '../../lib/errors.js';
+import { User } from '../../models/User.js';
+
+import {
+  sendOtp,
+  verifyOtp
+} from './otp.service.js';
+
+const MAX_FAILS = 5;
+
+const maskEmail = (email: string) =>
+  email.replace(/^(.{2}).*(@.*)$/, '$1***$2');
+
+export const signToken = (userId: number) => {
+  return jwt.sign(
+    { sub: String(userId) },
+    env.JWT_SECRET,
+    {
+      expiresIn: env.JWT_EXPIRES_IN as SignOptions['expiresIn']
+    }
+  );
+};
+
+// Step 1: Verify password and send OTP
+export const startLogin = async (
+  email: string,
+  password: string
+) => {
+  const wrong = new AppError(
+    401,
+    'Wrong email or password'
+  );
+
+  const user = await User.findOne({
+    where: {
+      email: email.toLowerCase()
+    }
+  });
+
+  if (!user) throw wrong;
+
+  if (user.lockedUntil && user.lockedUntil > new Date()) {
+    throw new AppError(
+      423,
+      'Account locked for 15 minutes. Try again later'
+    );
+  }
+
+  const passwordCorrect = await bcrypt.compare(
+    password,
+    user.passwordHash
+  );
+
+  if (!passwordCorrect) {
+    const fails = user.failedLogins + 1;
+
+    await user.update(
+      fails >= MAX_FAILS
+        ? {
+            failedLogins: 0,
+            lockedUntil: new Date(
+              Date.now() + 15 * 60 * 1000
+            )
+          }
+        : {
+            failedLogins: fails
+          }
+    );
+
+    throw wrong;
+  }
+
+  await user.update({
+    failedLogins: 0,
+    lockedUntil: null
+  });
+
+  const challengeId = await sendOtp(user);
+
+  return {
+    challengeId,
+    maskedEmail: maskEmail(user.email)
+  };
+};
+
+// Step 2: Verify OTP and create JWT
+export const finishLogin = async (
+  challengeId: string,
+  code: string
+) => {
+  const userId = await verifyOtp(challengeId, code);
+
+  const user = await User.findByPk(userId);
+
+  if (!user) {
+    throw new AppError(401, 'User not found');
+  }
+
+  await user.update({
+    lastLoginAt: new Date()
+  });
+
+  const companies = await sequelize.query<{
+    id: number;
+    name: string;
+    role: string;
+  }>(
+    `SELECT b.id, b.name, bu.role
+     FROM business_users bu
+     INNER JOIN businesses b
+       ON b.id = bu.business_id
+     WHERE bu.user_id = :userId
+       AND bu.status = 'active'`,
+    {
+      replacements: { userId },
+      type: QueryTypes.SELECT
+    }
+  );
+
+  return {
+    token: signToken(userId),
+
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email
+    },
+
+    companies
+  };
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import type { Request, Response } from 'express';
+
+import * as auth from './auth.service.js';
+import { resendOtp } from './otp.service.js';
+
+export const login = async (
+  req: Request,
+  res: Response
+) => {
+  const result = await auth.startLogin(
+    req.body.email,
+    req.body.password
+  );
+
+  res.json(result);
+};
+
+export const verify = async (
+  req: Request,
+  res: Response
+) => {
+  const result = await auth.finishLogin(
+    req.body.challengeId,
+    req.body.code
+  );
+
+  res.json(result);
+};
+
+export const resend = async (
+  req: Request,
+  res: Response
+) => {
+  await resendOtp(req.body.challengeId);
+
+  res.json({
+    ok: true,
+    message: 'OTP sent successfully'
+  });
+};
+
+export const renew = async (
+  req: Request,
+  res: Response
+) => {
+  res.json({
+    token: auth.signToken(req.user!.id)
+  });
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+
+import { validate } from '../../middleware/validate.js';
+import { requireAuth } from '../../middleware/auth.js';
+
+import {
+  loginSchema,
+  verifyOtpSchema,
+  resendOtpSchema
+} from './auth.schema.js';
+
+import * as controller from './auth.controller.js';
+
+const router = Router();
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    message: 'Too many requests. Try again later'
+  }
+});
+
+router.post(
+  '/login',
+  limiter,
+  validate(loginSchema),
+  controller.login
+);
+
+router.post(
+  '/verify-otp',
+  limiter,
+  validate(verifyOtpSchema),
+  controller.verify
+);
+
+router.post(
+  '/resend-otp',
+  limiter,
+  validate(resendOtpSchema),
+  controller.resend
+);
+
+router.post(
+  '/renew',
+  requireAuth,
+  controller.renew
+);
+
+export default router;
+
+
+
+
+
+
+
+
+
+
+
