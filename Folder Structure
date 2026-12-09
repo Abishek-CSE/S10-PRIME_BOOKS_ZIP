@@ -1,0 +1,374 @@
+server/
+│
+├── src/
+│   │
+│   ├── app.ts
+│   ├── server.ts
+│   │
+│   ├── config/
+│   │   ├── env.ts
+│   │   ├── database.ts
+│   │   ├── jwt.ts
+│   │   ├── cors.ts
+│   │   ├── logger.ts
+│   │   ├── email.ts
+│   │   └── security.ts
+│   │
+│   ├── database/
+│   │   ├── migrations/
+│   │   ├── seeders/
+│   │   ├── models/
+│   │   │   ├── associate-models.ts
+│   │   │   └── index.ts
+│   │   ├── factories/
+│   │   └── index.ts
+│   │
+│   ├── modules/
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── auth.routes.ts
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.repository.ts
+│   │   │   ├── auth.schema.ts
+│   │   │   └── auth.types.ts
+│   │   │
+│   │   ├── users/
+│   │   ├── roles-permissions/
+│   │   ├── businesses/
+│   │   ├── business-members/
+│   │   ├── company-settings/
+│   │   │
+│   │   ├── chart-of-accounts/
+│   │   ├── journal-entries/
+│   │   ├── general-ledger/
+│   │   ├── accounting-periods/
+│   │   ├── period-close/
+│   │   ├── year-end/
+│   │   │
+│   │   ├── customers/
+│   │   ├── vendors/
+│   │   ├── products-services/
+│   │   │
+│   │   ├── sales/
+│   │   ├── estimates/
+│   │   ├── invoices/
+│   │   ├── customer-payments/
+│   │   ├── credit-notes/
+│   │   │
+│   │   ├── purchases/
+│   │   ├── purchase-orders/
+│   │   ├── bills/
+│   │   ├── vendor-payments/
+│   │   ├── purchase-returns/
+│   │   │
+│   │   ├── inventory/
+│   │   ├── stock-adjustments/
+│   │   ├── warehouses/
+│   │   ├── inventory-transfers/
+│   │   ├── inventory-costing/
+│   │   │
+│   │   ├── banking/
+│   │   ├── bank-accounts/
+│   │   ├── bank-transactions/
+│   │   ├── bank-reconciliation/
+│   │   │
+│   │   ├── fixed-assets/
+│   │   ├── depreciation/
+│   │   │
+│   │   ├── taxes/
+│   │   ├── tax-jurisdictions/
+│   │   ├── sales-tax/
+│   │   ├── tax-rates/
+│   │   ├── tax-reports/
+│   │   │
+│   │   ├── expenses/
+│   │   ├── budgets/
+│   │   ├── recurring-transactions/
+│   │   ├── approvals/
+│   │   │
+│   │   ├── dashboard/
+│   │   ├── reports/
+│   │   ├── financial-reports/
+│   │   ├── profit-loss/
+│   │   ├── balance-sheet/
+│   │   ├── cash-flow/
+│   │   ├── trial-balance/
+│   │   ├── general-ledger-reports/
+│   │   │
+│   │   ├── attachments/
+│   │   ├── notifications/
+│   │   ├── email-templates/
+│   │   ├── audit-logs/
+│   │   ├── automation/
+│   │   ├── prime-assist/
+│   │   └── settings/
+│   │
+│   ├── middlewares/
+│   │   ├── authenticate.ts
+│   │   ├── authorize.ts
+│   │   ├── validate-request.ts
+│   │   ├── error-handler.ts
+│   │   ├── rate-limiter.ts
+│   │   ├── business-context.ts
+│   │   └── request-logger.ts
+│   │
+│   ├── shared/
+│   │   ├── constants/
+│   │   ├── enums/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   ├── errors/
+│   │   ├── helpers/
+│   │   └── accounting/
+│   │       ├── journal-validator.ts
+│   │       ├── ledger-posting.ts
+│   │       ├── balance-validator.ts
+│   │       └── money.ts
+│   │
+│   ├── integrations/
+│   │   ├── email/
+│   │   ├── payment-processors/
+│   │   ├── bank-feeds/
+│   │   ├── tax-services/
+│   │   ├── file-storage/
+│   │   └── external-apis/
+│   │
+│   └── routes/
+│       └── index.ts
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── accounting/
+│   ├── security/
+│   └── e2e/
+│
+├── logs/
+├── uploads/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+client/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── favicon.ico
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── router.tsx
+│   │   ├── providers.tsx
+│   │   └── protected-route.tsx
+│   │
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── icons/
+│   │   └── fonts/
+│   │
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── AppLayout.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── Header.tsx
+│   │   │   └── Footer.tsx
+│   │   │
+│   │   ├── common/
+│   │   │   ├── PageHeader.tsx
+│   │   │   ├── DataTable.tsx
+│   │   │   ├── SearchBar.tsx
+│   │   │   ├── StatusBadge.tsx
+│   │   │   ├── ConfirmDialog.tsx
+│   │   │   ├── CurrencyInput.tsx
+│   │   │   └── DateRangePicker.tsx
+│   │   │
+│   │   └── ui/
+│   │
+│   ├── modules/
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── pages/
+│   │   │   ├── components/
+│   │   │   ├── services/
+│   │   │   ├── hooks/
+│   │   │   ├── schemas/
+│   │   │   ├── types/
+│   │   │   ├── styles/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── pages/
+│   │   │   ├── components/
+│   │   │   ├── services/
+│   │   │   ├── hooks/
+│   │   │   ├── types/
+│   │   │   ├── styles/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── businesses/
+│   │   ├── users/
+│   │   ├── roles-permissions/
+│   │   ├── company-settings/
+│   │   │
+│   │   ├── chart-of-accounts/
+│   │   ├── journal-entries/
+│   │   ├── general-ledger/
+│   │   ├── accounts-payable/
+│   │   ├── accounts-receivable/
+│   │   │
+│   │   ├── customers/
+│   │   ├── vendors/
+│   │   ├── products-services/
+│   │   ├── sales/
+│   │   │   ├── pages/
+│   │   │   ├── components/
+│   │   │   ├── services/
+│   │   │   ├── hooks/
+│   │   │   ├── schemas/
+│   │   │   ├── types/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── estimates/
+│   │   ├── invoices/
+│   │   ├── customer-payments/
+│   │   ├── credit-notes/
+│   │   │
+│   │   ├── purchases/
+│   │   ├── purchase-orders/
+│   │   ├── bills/
+│   │   ├── vendor-payments/
+│   │   ├── purchase-returns/
+│   │   │
+│   │   ├── inventory/
+│   │   ├── stock-adjustments/
+│   │   ├── warehouses/
+│   │   ├── inventory-transfers/
+│   │   │
+│   │   ├── banking/
+│   │   ├── bank-accounts/
+│   │   ├── bank-transactions/
+│   │   ├── bank-reconciliation/
+│   │   │
+│   │   ├── fixed-assets/
+│   │   ├── depreciation/
+│   │   │
+│   │   ├── taxes/
+│   │   ├── sales-tax/
+│   │   ├── tax-jurisdictions/
+│   │   ├── tax-reports/
+│   │   │
+│   │   ├── budgets/
+│   │   ├── expenses/
+│   │   ├── recurring-transactions/
+│   │   ├── approvals/
+│   │   │
+│   │   ├── reports/
+│   │   │   ├── pages/
+│   │   │   ├── components/
+│   │   │   ├── services/
+│   │   │   ├── hooks/
+│   │   │   ├── types/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── financial-reports/
+│   │   ├── profit-loss/
+│   │   ├── balance-sheet/
+│   │   ├── cash-flow/
+│   │   ├── trial-balance/
+│   │   ├── general-ledger-reports/
+│   │   │
+│   │   ├── period-close/
+│   │   ├── year-end/
+│   │   ├── audit-logs/
+│   │   ├── attachments/
+│   │   ├── notifications/
+│   │   ├── email-templates/
+│   │   ├── prime-assist/
+│   │   └── settings/
+│   │
+│   ├── services/
+│   │   ├── api/
+│   │   │   ├── api-client.ts
+│   │   │   ├── api-endpoints.ts
+│   │   │   └── api-error.ts
+│   │   │
+│   │   └── auth/
+│   │       └── token.service.ts
+│   │
+│   ├── store/
+│   │   ├── index.ts
+│   │   ├── auth.store.ts
+│   │   ├── business.store.ts
+│   │   ├── user.store.ts
+│   │   └── ui.store.ts
+│   │
+│   ├── hooks/
+│   │   ├── use-debounce.ts
+│   │   ├── use-permissions.ts
+│   │   └── use-business.ts
+│   │
+│   ├── lib/
+│   │   ├── utils.ts
+│   │   └── query-client.ts
+│   │
+│   ├── config/
+│   │   ├── app.config.ts
+│   │   └── navigation.config.ts
+│   │
+│   ├── routes/
+│   │   ├── route-paths.ts
+│   │   └── route-permissions.ts
+│   │
+│   ├── types/
+│   │   ├── common.types.ts
+│   │   ├── api.types.ts
+│   │   └── accounting.types.ts
+│   │
+│   ├── utils/
+│   │   ├── date.utils.ts
+│   │   ├── format.utils.ts
+│   │   ├── currency.utils.ts
+│   │   ├── accounting.utils.ts
+│   │   └── validation.utils.ts
+│   │
+│   ├── styles/
+│   │   ├── globals.css
+│   │   └── variables.css
+│   │
+│   ├── main.tsx
+│   └── vite-env.d.ts
+│
+├── .env
+├── .env.example
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
