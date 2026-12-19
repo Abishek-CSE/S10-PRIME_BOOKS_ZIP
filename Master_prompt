@@ -1,0 +1,1243 @@
+# PRIME BOOKS – COMPLETE MASTER SOFTWARE DEVELOPMENT PROMPT
+
+## 1. PROJECT OVERVIEW
+
+Act as a Senior Software Architect, Full-Stack Developer, Database Architect, Accounting Software Specialist, UI/UX Designer, QA Engineer, Security Engineer, and DevOps Engineer.
+
+Build a complete, production-ready accounting and business management application named:
+
+**PRIME BOOKS**
+
+Prime Books must be a professional accounting platform comparable in functionality to QuickBooks, Xero, Zoho Books, and other enterprise accounting applications.
+
+The application must include a complete frontend, backend, database, accounting engine, financial reporting engine, inventory management, banking, taxation, automation, and AI-powered assistance.
+
+IMPORTANT:
+- Do not create a static UI-only application.
+- Do not create dummy buttons or non-functional modules.
+- Do not use hardcoded financial calculations.
+- Do not use fake API responses in production.
+- Every module must connect to the backend and database.
+- Every create, read, update, delete, approval, posting, and reporting operation must work.
+- Implement proper validation and error handling.
+- Build reusable components and services.
+- Maintain clean and scalable architecture.
+- Do not remove existing working functionality.
+- Inspect the existing project before modifying it.
+- Complete the implementation file by file.
+
+## 2. TECHNOLOGY STACK
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- React Hook Form
+- Zod
+- TanStack Query
+- Recharts
+- Lucide React
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- Sequelize ORM
+- MySQL
+- JWT Authentication
+- Refresh Token Authentication
+- bcrypt password hashing
+- Nodemailer
+- Winston logging
+- Express Rate Limit
+
+### Database
+- MySQL 8+
+- Sequelize migrations
+- Sequelize seeders
+- Foreign key relationships
+- Database indexes
+- Transactions
+- Soft deletion
+- Multi-company architecture
+
+## 3. PROJECT FOLDER STRUCTURE
+
+Maintain the following root architecture:
+
+PRIME_BOOKS/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── app/
+│       ├── assets/
+│       ├── components/
+│       │   ├── common/
+│       │   ├── layout/
+│       │   ├── forms/
+│       │   ├── tables/
+│       │   └── charts/
+│       ├── features/
+│       │   ├── auth/
+│       │   ├── dashboard/
+│       │   ├── sales/
+│       │   ├── purchases/
+│       │   ├── accounting/
+│       │   ├── banking/
+│       │   ├── expenses/
+│       │   ├── inventory/
+│       │   ├── contacts/
+│       │   ├── payroll/
+│       │   ├── taxes/
+│       │   ├── reports/
+│       │   ├── projects/
+│       │   ├── fixed-assets/
+│       │   ├── automation/
+│       │   ├── settings/
+│       │   └── prime-assist/
+│       ├── hooks/
+│       ├── services/
+│       ├── store/
+│       ├── types/
+│       ├── utils/
+│       └── styles/
+│
+├── server/
+│   └── src/
+│       ├── config/
+│       ├── database/
+│       │   ├── models/
+│       │   ├── migrations/
+│       │   ├── seeders/
+│       │   └── factories/
+│       ├── middlewares/
+│       ├── shared/
+│       │   └── accounting/
+│       ├── modules/
+│       │   ├── auth/
+│       │   ├── companies/
+│       │   ├── dashboard/
+│       │   ├── sales/
+│       │   ├── purchases/
+│       │   ├── accounting/
+│       │   ├── banking/
+│       │   ├── expenses/
+│       │   ├── inventory/
+│       │   ├── contacts/
+│       │   ├── payroll/
+│       │   ├── taxes/
+│       │   ├── reports/
+│       │   ├── projects/
+│       │   ├── fixed-assets/
+│       │   ├── automation/
+│       │   ├── notifications/
+│       │   ├── integrations/
+│       │   └── prime-assist/
+│       ├── jobs/
+│       ├── utils/
+│       ├── app.ts
+│       └── server.ts
+│
+├── docs/
+├── tests/
+├── .env.example
+├── package.json
+└── README.md
+
+Create additional files and folders wherever necessary without breaking this architecture.
+
+## 4. AUTHENTICATION AND USER MANAGEMENT
+
+Develop a complete authentication system.
+
+Features:
+1. User registration.
+2. User login.
+3. Email verification.
+4. OTP verification.
+5. Two-factor authentication.
+6. Forgot password.
+7. Reset password.
+8. Change password.
+9. JWT access tokens.
+10. Refresh tokens.
+11. Logout.
+12. Session management.
+13. Login history.
+14. Failed login tracking.
+15. Device and session management.
+16. Account activation and deactivation.
+17. User profile.
+18. Profile image.
+19. Password security policies.
+20. Login notifications.
+
+Implement secure authentication and protected routes.
+
+Never allow users to access protected pages without authentication.
+
+## 5. MULTI-COMPANY MANAGEMENT
+
+Prime Books must support multiple companies under one user account.
+
+Features:
+- Create company.
+- Edit company.
+- Delete or deactivate company.
+- Company switching.
+- Company logo.
+- Company registration information.
+- Company address.
+- Currency settings.
+- Financial year settings.
+- Tax registration settings.
+- Company-specific preferences.
+- Company-specific users.
+- Company-specific roles and permissions.
+- Company-specific financial data.
+
+IMPORTANT DATABASE RULE:
+
+Use a shared multi-tenant database architecture.
+
+Do not create 90 separate physical tables for every company.
+
+Use company_id in all applicable company-owned transactional and accounting tables.
+
+Ensure strict tenant isolation so one company cannot access another company's financial records.
+
+## 6. DASHBOARD
+
+Create a professional financial dashboard.
+
+Display:
+
+- Total income.
+- Total expenses.
+- Net profit.
+- Total receivables.
+- Total payables.
+- Cash balance.
+- Bank balance.
+- Outstanding invoices.
+- Overdue invoices.
+- Outstanding bills.
+- Inventory value.
+- Sales overview.
+- Expense overview.
+- Profit and loss chart.
+- Income versus expenses chart.
+- Cash flow chart.
+- Recent transactions.
+- Recent invoices.
+- Recent payments.
+- Upcoming payments.
+- Upcoming receivables.
+- Tax summary.
+- Financial performance.
+
+Dashboard filters:
+- Today.
+- This week.
+- This month.
+- This quarter.
+- This year.
+- Previous year.
+- Custom date range.
+
+All dashboard values must come from actual database transactions.
+
+## 7. SALES AND INVOICING MODULE
+
+Build the complete sales management system.
+
+### Sales Invoices
+- Create invoice.
+- Edit invoice.
+- Delete draft invoice.
+- View invoice.
+- Duplicate invoice.
+- Download PDF.
+- Print invoice.
+- Email invoice.
+- Send invoice reminders.
+- Invoice numbering.
+- Invoice templates.
+- Invoice status tracking.
+- Partial payments.
+- Full payments.
+- Credit adjustments.
+- Automatic accounting entries.
+
+Invoice fields:
+- Invoice number.
+- Customer.
+- Invoice date.
+- Due date.
+- Reference number.
+- Items.
+- Description.
+- Quantity.
+- Rate.
+- Discount.
+- Tax.
+- Subtotal.
+- Total.
+- Amount paid.
+- Balance due.
+- Notes.
+- Terms and conditions.
+
+### Additional Sales Features
+1. Pro Forma Invoices.
+2. Recurring Invoices.
+3. Credit Notes.
+4. Debit Notes.
+5. Estimates.
+6. Quotations.
+7. Sales Orders.
+8. Delivery Challans.
+9. Sales Receipts.
+10. Payments Received.
+11. Customer Statements.
+12. Customer Reminders.
+13. Products and Services.
+14. Sales Returns.
+
+All sales transactions must integrate with accounts receivable, general ledger, tax, inventory, and financial reports.
+
+## 8. PURCHASES AND EXPENSE MANAGEMENT
+
+Create a complete purchase management system.
+
+Features:
+1. Purchase Orders.
+2. Vendor Bills.
+3. Recurring Bills.
+4. Vendor Credits.
+5. Debit Adjustments.
+6. Purchase Returns.
+7. Goods Received Notes.
+8. Vendor Payments.
+9. Vendor Statements.
+10. Purchase Approvals.
+11. Expense Tracking.
+12. Expense Categories.
+13. Expense Reimbursements.
+14. Receipt Upload.
+15. Recurring Expenses.
+16. Bill Reminders.
+17. Vendor Management.
+
+Implement automatic accounts payable and general ledger postings.
+
+## 9. ACCOUNTING MODULE
+
+Build a complete double-entry accounting engine.
+
+### Chart of Accounts
+- Assets.
+- Liabilities.
+- Equity.
+- Income.
+- Expenses.
+- Current assets.
+- Fixed assets.
+- Current liabilities.
+- Long-term liabilities.
+- Operating income.
+- Operating expenses.
+- Other income.
+- Other expenses.
+
+### Accounting Features
+1. Chart of Accounts.
+2. General Ledger.
+3. Journal Entries.
+4. Manual Journals.
+5. Recurring Journals.
+6. Adjusting Entries.
+7. Opening Balances.
+8. Trial Balance.
+9. Account Reconciliation.
+10. Bank Reconciliation.
+11. Period Lock.
+12. Fiscal Year Closing.
+13. Year-End Adjustments.
+14. Retained Earnings.
+15. Closing Entries.
+16. Account Transfers.
+17. Audit Trail.
+18. Accounting Period Management.
+19. Journal Approval Workflow.
+20. Accounting History.
+
+### Accounting Rules
+
+Implement:
+- Double-entry bookkeeping.
+- Debit and credit validation.
+- Every posted journal must balance.
+- Total debit must equal total credit.
+- No posting to closed periods.
+- Posted transactions must not be silently edited or deleted.
+- Corrections must use reversal or adjustment entries.
+- Use database transactions for financial posting.
+- Use decimal-safe monetary calculations.
+- Maintain a complete audit trail.
+
+Create reusable accounting services:
+- money.ts
+- journal-validator.ts
+- ledger-posting.ts
+- balance-validator.ts
+- accounting-period.ts
+
+## 10. BANKING MODULE
+
+Build a complete banking management system.
+
+Features:
+1. Bank Accounts.
+2. Cash Accounts.
+3. Bank Transactions.
+4. Bank Deposits.
+5. Bank Withdrawals.
+6. Bank Transfers.
+7. Bank Reconciliation.
+8. Bank Statements.
+9. Statement Import.
+10. CSV Import.
+11. OFX Import where supported.
+12. Transaction Matching.
+13. Duplicate Detection.
+14. Unmatched Transactions.
+15. Bank Rules.
+16. Reconciliation Reports.
+17. Bank Account Balances.
+18. Cash Flow Monitoring.
+19. Payment Processing Integration.
+
+Bank reconciliation must support:
+- Statement balance.
+- Book balance.
+- Cleared transactions.
+- Uncleared transactions.
+- Matched transactions.
+- Unmatched transactions.
+- Reconciliation adjustments.
+- Difference calculation.
+
+Prevent duplicate bank statement imports and preserve reconciliation history.
+
+## 11. INVENTORY MANAGEMENT
+
+Create a complete inventory management system.
+
+Features:
+1. Products.
+2. Services.
+3. Product Categories.
+4. Brands.
+5. Units of Measurement.
+6. Warehouses.
+7. Stock Locations.
+8. Opening Stock.
+9. Stock Adjustments.
+10. Stock Transfers.
+11. Stock Receipts.
+12. Stock Issues.
+13. Purchase Receipts.
+14. Sales Deliveries.
+15. Sales Returns.
+16. Purchase Returns.
+17. Batch Tracking.
+18. Serial Number Tracking.
+19. Expiry Date Tracking.
+20. Low Stock Alerts.
+21. Reorder Levels.
+22. Stock Valuation.
+23. Inventory Reports.
+24. Inventory History.
+
+Support inventory valuation methods:
+- FIFO.
+- Weighted Average.
+
+Integrate inventory with purchases, sales, accounting, and reports.
+
+Prevent negative stock where company settings prohibit it.
+
+## 12. CUSTOMER AND VENDOR MANAGEMENT
+
+Create complete contact management.
+
+Customer features:
+- Customer profile.
+- Contact details.
+- Billing address.
+- Shipping address.
+- Tax information.
+- Credit limit.
+- Payment terms.
+- Opening balance.
+- Transaction history.
+- Outstanding balance.
+- Customer statements.
+- Customer aging.
+
+Vendor features:
+- Vendor profile.
+- Contact information.
+- Tax information.
+- Payment terms.
+- Opening balance.
+- Purchase history.
+- Outstanding bills.
+- Vendor statements.
+- Vendor aging.
+
+Support import and export using CSV and Excel.
+
+## 13. TAX MANAGEMENT
+
+Implement a configurable tax engine.
+
+Include:
+- Tax rates.
+- Tax groups.
+- Tax codes.
+- Tax exemptions.
+- Tax-inclusive pricing.
+- Tax-exclusive pricing.
+- Tax calculation.
+- Input tax.
+- Output tax.
+- Tax adjustments.
+- Tax liability.
+- Tax reports.
+- Tax return preparation.
+- Tax filing status.
+- Tax audit history.
+
+For the initial accounting jurisdiction, implement USA accounting and tax workflows.
+
+Support configurable:
+- Federal tax settings.
+- State tax settings.
+- Local sales tax.
+- Sales tax nexus configuration.
+- Tax exemptions.
+- Tax reporting periods.
+- Tax form preparation.
+
+Do not hardcode tax rates. Use effective-dated tax configuration.
+
+Distinguish tax calculations, accounting records, and actual tax filing. Do not claim electronic filing is completed unless an authorized integration successfully submits it.
+
+Design the tax engine to support additional jurisdictions later.
+
+## 14. FINANCIAL REPORTING MODULE
+
+Build a complete financial reporting engine.
+
+### Main Financial Reports
+1. Profit and Loss Statement.
+2. Balance Sheet.
+3. Cash Flow Statement.
+4. Trial Balance.
+5. General Ledger Report.
+6. Account Transactions.
+7. Journal Report.
+8. Retained Earnings Report.
+9. Equity Report.
+10. Working Capital Report.
+
+### Sales Reports
+11. Sales Summary.
+12. Sales by Customer.
+13. Sales by Product.
+14. Sales by Service.
+15. Invoice Details.
+16. Outstanding Invoices.
+17. Overdue Invoices.
+18. Receivables Aging.
+19. Customer Balance Summary.
+20. Sales Tax Summary.
+
+### Purchase Reports
+21. Purchase Summary.
+22. Purchase by Vendor.
+23. Purchase Details.
+24. Outstanding Bills.
+25. Payables Aging.
+26. Vendor Balance Summary.
+
+### Banking Reports
+27. Bank Summary.
+28. Bank Reconciliation.
+29. Cash Flow.
+30. Bank Transactions.
+
+### Inventory Reports
+31. Inventory Summary.
+32. Stock on Hand.
+33. Stock Valuation.
+34. Stock Movement.
+35. Low Stock.
+36. Inventory Adjustment.
+37. Product Profitability.
+
+### Tax Reports
+38. Sales Tax Report.
+39. Tax Liability.
+40. Tax Summary.
+41. Tax Transaction Details.
+
+### Additional Reports
+42. Expense Summary.
+43. Expense by Category.
+44. Budget vs Actual.
+45. Project Profitability.
+46. Fixed Asset Register.
+47. Depreciation Schedule.
+48. Audit Trail.
+49. Financial Ratios.
+50. Management Reports.
+
+Every report must include:
+- Date range.
+- Company filter.
+- Account filter where applicable.
+- Customer/vendor filter where applicable.
+- Sorting.
+- Pagination.
+- Search.
+- Export to PDF.
+- Export to Excel.
+- Print.
+- Summary totals.
+- Accurate calculations.
+
+All financial reports must be generated from actual posted accounting data.
+
+## 15. PAYROLL MANAGEMENT
+
+Build a configurable payroll module.
+
+Features:
+- Employee records.
+- Departments.
+- Positions.
+- Salary structures.
+- Payroll periods.
+- Earnings.
+- Deductions.
+- Bonuses.
+- Payroll processing.
+- Payslips.
+- Payroll history.
+- Payroll journal entries.
+- Payroll reports.
+- Payroll approvals.
+
+Support USA payroll configuration, including applicable federal and state withholding settings.
+
+Do not present payroll tax calculations as legally current without verified tax tables and effective dates.
+
+## 16. FIXED ASSET MANAGEMENT
+
+Features:
+- Asset registration.
+- Asset categories.
+- Asset acquisition.
+- Asset disposal.
+- Asset transfer.
+- Depreciation.
+- Depreciation schedules.
+- Accumulated depreciation.
+- Asset valuation.
+- Asset history.
+- Asset register reports.
+
+Support configurable depreciation methods:
+- Straight-line.
+- Declining balance.
+- Double-declining balance.
+- Units of production.
+
+Generate appropriate accounting journal entries.
+
+## 17. PROJECT AND JOB COSTING
+
+Features:
+- Project creation.
+- Project customers.
+- Project budgets.
+- Project expenses.
+- Project income.
+- Project transactions.
+- Project time tracking.
+- Employee assignments.
+- Project profitability.
+- Budget vs actual.
+- Project reports.
+
+## 18. BUDGET MANAGEMENT
+
+Features:
+- Create budgets.
+- Annual budgets.
+- Monthly budgets.
+- Department budgets.
+- Account budgets.
+- Budget revisions.
+- Budget approval.
+- Actual vs budget.
+- Budget variance.
+- Budget reports.
+
+## 19. PERIOD LOCK AND FINANCIAL YEAR MANAGEMENT
+
+Build a robust period-lock system.
+
+Features:
+- Financial year configuration.
+- Accounting period creation.
+- Period closing.
+- Period reopening with authorization.
+- Lock dates.
+- Transaction cutoff.
+- Closing journal entries.
+- Audit trail.
+- Period-specific reports.
+
+Prevent transactions from being posted into locked periods.
+
+Only authorized users can reopen periods.
+
+## 20. PRIME ASSIST – AI ACCOUNTING ASSISTANT
+
+Create an AI-powered assistant called PRIME ASSIST.
+
+Prime Assist must have its own professional interface.
+
+Capabilities:
+1. Ask accounting questions.
+2. Explain financial reports.
+3. Explain accounting transactions.
+4. Summarize business performance.
+5. Analyze income and expenses.
+6. Identify overdue invoices.
+7. Identify unusual expenses.
+8. Explain cash flow.
+9. Explain accounting errors.
+10. Suggest accounting classifications.
+11. Help users navigate Prime Books.
+12. Generate report summaries.
+13. Assist with bank reconciliation.
+14. Explain tax reports.
+15. Answer questions about company financial information.
+
+Example questions:
+- What is my net profit this month?
+- Which customers have overdue invoices?
+- What are my highest expenses?
+- What is my current cash balance?
+- Show my monthly sales.
+- Explain my balance sheet.
+- Which invoices are unpaid?
+
+AI security requirements:
+- Respect company permissions.
+- Only access authorized company data.
+- Never expose other companies' information.
+- Do not autonomously post financial transactions.
+- Require user confirmation for financial actions.
+- Maintain AI interaction logs.
+- Do not invent financial figures.
+- Clearly distinguish estimates from verified accounting data.
+
+Use an AI provider through a secure backend integration. Never expose API keys in frontend code.
+
+## 21. AUTOMATION AND WORKFLOWS
+
+Build an automation system.
+
+Features:
+- Recurring invoices.
+- Recurring bills.
+- Recurring journals.
+- Automatic invoice reminders.
+- Payment reminders.
+- Low stock notifications.
+- Approval workflows.
+- Automatic transaction categorization.
+- Scheduled reports.
+- Email notifications.
+- Due-date notifications.
+- Background jobs.
+
+Provide configurable automation rules.
+
+## 22. USER ROLES AND PERMISSIONS
+
+Implement role-based access control.
+
+Default roles:
+- Super Admin.
+- Company Owner.
+- Administrator.
+- Accountant.
+- Finance Manager.
+- Sales Manager.
+- Sales User.
+- Purchase Manager.
+- Purchase User.
+- Inventory Manager.
+- HR Manager.
+- Auditor.
+- Read Only User.
+
+Permissions must support:
+- View.
+- Create.
+- Edit.
+- Delete drafts.
+- Approve.
+- Post.
+- Reverse.
+- Export.
+- Print.
+- Manage settings.
+
+Enforce permissions in the backend, not only the frontend.
+
+## 23. NOTIFICATIONS AND EMAIL
+
+Implement:
+- Email notifications.
+- In-app notifications.
+- Invoice emails.
+- Payment confirmations.
+- Payment reminders.
+- Password reset emails.
+- OTP emails.
+- Approval notifications.
+- Low stock alerts.
+- Period lock notifications.
+
+Use SMTP configuration from environment variables.
+
+## 24. DOCUMENT MANAGEMENT
+
+Features:
+- Upload documents.
+- Invoice attachments.
+- Bill attachments.
+- Expense receipts.
+- Customer documents.
+- Vendor documents.
+- Company documents.
+- File download.
+- File preview.
+- Document categorization.
+- Secure file permissions.
+
+Validate file type, size, access, and storage security.
+
+## 25. SETTINGS MODULE
+
+Create complete settings pages.
+
+Include:
+1. Company Settings.
+2. Organization Profile.
+3. User Settings.
+4. Roles and Permissions.
+5. Currency Settings.
+6. Tax Settings.
+7. Financial Year Settings.
+8. Accounting Preferences.
+9. Invoice Settings.
+10. Purchase Settings.
+11. Inventory Settings.
+12. Banking Settings.
+13. Email Settings.
+14. Notification Settings.
+15. Numbering Settings.
+16. Document Settings.
+17. Security Settings.
+18. Integration Settings.
+19. Automation Settings.
+20. Audit Settings.
+
+All settings must persist in the database.
+
+## 26. DATABASE DESIGN
+
+Use MySQL 8+ and Sequelize.
+
+Create a normalized database with approximately 90 core tables, adding supporting tables when necessary.
+
+Use meaningful primary key names.
+
+Examples:
+- users_id
+- companies_id
+- customers_id
+- vendors_id
+- invoices_id
+- invoice_items_id
+- accounts_id
+- journal_entries_id
+- journal_entry_lines_id
+
+Do not use a generic id column when a table-specific primary key is appropriate.
+
+Common audit columns for applicable business tables:
+
+- status TINYINT DEFAULT 1
+- created_at DATETIME
+- created_by BIGINT
+- updated_at DATETIME
+- updated_by BIGINT
+- deleted_at DATETIME NULL
+- deleted_by BIGINT NULL
+- created_from VARCHAR(100)
+
+Use:
+- Foreign keys.
+- Unique constraints.
+- Composite indexes.
+- Appropriate data types.
+- DECIMAL for monetary values.
+- Proper timestamp handling.
+- Soft deletion.
+- Transaction-safe operations.
+
+Every company-owned business record must have company_id.
+
+Never use floating-point types for financial amounts.
+
+Create all database migrations and seeders.
+
+Provide:
+- Database schema.
+- Table relationships.
+- Index definitions.
+- Migration execution.
+- Sample development data.
+- Initial administrator setup.
+
+Do not create duplicate company-specific physical tables.
+
+## 27. API DEVELOPMENT
+
+Use REST API architecture.
+
+Base URL:
+
+/api/v1
+
+Create complete APIs for every module.
+
+Each module should contain appropriate:
+- routes
+- controller
+- service
+- repository where useful
+- validation schema
+- types
+- tests
+
+API requirements:
+- Authentication.
+- Authorization.
+- Request validation.
+- Error handling.
+- Pagination.
+- Search.
+- Filtering.
+- Sorting.
+- Transaction handling.
+- Consistent response structure.
+- API documentation.
+
+Use appropriate HTTP status codes.
+
+Never trust company_id supplied by the frontend without verifying authenticated company membership.
+
+## 28. FRONTEND UI/UX DESIGN
+
+Create a professional accounting dashboard.
+
+Brand name: PRIME BOOKS.
+
+Design:
+- Modern SaaS interface.
+- Professional financial software appearance.
+- Dark navy sidebar.
+- White content area.
+- Green primary action buttons.
+- Light grey page backgrounds.
+- Professional typography.
+- Responsive layouts.
+- Clean data tables.
+- Professional forms.
+- Dashboard cards.
+- Financial charts.
+- Consistent icons.
+
+Use:
+- Primary navy: #102B50
+- Primary green: #16A34A
+- Background: #F5F7FA
+- Border: #DCE4EF
+
+Main application layout:
+
+- Sidebar.
+- Header.
+- Company switcher.
+- Search.
+- Notifications.
+- User profile.
+- Main content.
+- Breadcrumbs.
+- Page actions.
+
+Every page must have:
+- Loading state.
+- Empty state.
+- Error state.
+- Form validation.
+- Success notifications.
+- Responsive design.
+
+## 29. SECURITY REQUIREMENTS
+
+Implement:
+- Secure password hashing.
+- JWT validation.
+- Refresh token rotation.
+- Rate limiting.
+- CORS configuration.
+- Helmet security headers.
+- SQL injection prevention.
+- XSS protection.
+- CSRF protection where applicable.
+- Input validation.
+- File upload validation.
+- Permission checks.
+- Tenant isolation.
+- Secure cookies where applicable.
+- Environment variable protection.
+- Audit logging.
+- Session expiration.
+
+Never expose secrets or passwords in source code.
+
+## 30. TESTING REQUIREMENTS
+
+Create comprehensive automated tests.
+
+### Unit Tests
+- Accounting calculations.
+- Tax calculations.
+- Invoice totals.
+- Discounts.
+- Journal balancing.
+- Inventory valuation.
+- Depreciation.
+- Payment calculations.
+
+### Integration Tests
+- Authentication.
+- Company switching.
+- Sales invoice creation.
+- Invoice posting.
+- Payment recording.
+- Purchase bill posting.
+- Banking reconciliation.
+- Inventory movements.
+- Tax calculations.
+- Financial reports.
+
+### Security Tests
+- Unauthorized access.
+- Cross-company access.
+- Invalid tokens.
+- Permission violations.
+- SQL injection.
+- Invalid uploads.
+
+### End-to-End Tests
+Test complete business workflows from frontend to database.
+
+## 31. ACCOUNTING DATA INTEGRITY
+
+This is a critical requirement.
+
+Implement automatic journal generation for:
+
+- Sales invoices.
+- Customer payments.
+- Credit notes.
+- Purchase bills.
+- Vendor payments.
+- Expenses.
+- Inventory purchases.
+- Inventory sales.
+- Stock adjustments.
+- Depreciation.
+- Payroll.
+- Bank transfers.
+- Tax adjustments.
+
+Every posted financial transaction must have a traceable accounting reference.
+
+Prevent:
+- Unbalanced journal entries.
+- Duplicate postings.
+- Duplicate payment allocation.
+- Unauthorized period posting.
+- Invalid account selection.
+- Cross-company posting.
+- Silent changes to posted records.
+
+Use atomic database transactions.
+
+## 32. DEPLOYMENT AND PRODUCTION READINESS
+
+Prepare the application for deployment.
+
+Include:
+- Production environment configuration.
+- Build configuration.
+- Database migrations.
+- Database backup strategy.
+- Logging.
+- Monitoring.
+- Error tracking.
+- Health check endpoints.
+- Secure file storage.
+- HTTPS configuration.
+- Reverse proxy configuration.
+- Production deployment documentation.
+
+Prepare for domain and hosting configuration.
+
+Never deploy with development demo authentication enabled.
+
+## 33. IMPLEMENTATION INSTRUCTIONS FOR GITHUB COPILOT
+
+Follow these instructions carefully.
+
+STEP 1:
+Inspect the entire existing project and identify the current frontend, backend, database, and missing files.
+
+STEP 2:
+Create or correct the folder architecture.
+
+STEP 3:
+Configure frontend and backend environments.
+
+STEP 4:
+Build database models, migrations, indexes, relationships, and seeders.
+
+STEP 5:
+Implement authentication and multi-company management.
+
+STEP 6:
+Implement the shared accounting engine.
+
+STEP 7:
+Implement every business module.
+
+STEP 8:
+Implement financial reporting.
+
+STEP 9:
+Implement Prime Assist.
+
+STEP 10:
+Implement roles, permissions, notifications, automation, and integrations.
+
+STEP 11:
+Connect every frontend page to real backend APIs.
+
+STEP 12:
+Create automated tests.
+
+STEP 13:
+Run TypeScript checks, linting, builds, and tests.
+
+STEP 14:
+Fix all errors before proceeding.
+
+STEP 15:
+Prepare complete deployment documentation.
+
+IMPORTANT COPILOT WORKING RULES:
+
+1. Work directly inside the existing PRIME_BOOKS project.
+2. Do not generate only sample code.
+3. Create actual working source files.
+4. Do not leave TODO placeholders for required functionality.
+5. Do not skip any module.
+6. Do not duplicate business logic.
+7. Do not break existing functionality.
+8. Do not change established folder names without a reason.
+9. Do not create unnecessary duplicate files.
+10. Do not generate incomplete TypeScript files.
+11. Ensure every import resolves correctly.
+12. Ensure all database models have correct relationships.
+13. Ensure all frontend API services connect to implemented backend routes.
+14. Ensure every form saves actual database records.
+15. Ensure every report uses real accounting data.
+16. Ensure all monetary calculations are accurate.
+17. Ensure all modules are tenant-safe.
+18. Never claim a feature is completed unless it has been implemented and tested.
+19. When a task is too large for one execution, break it into implementation phases and continue from the existing codebase.
+20. Maintain an implementation checklist and report completed, pending, and failed items.
+
+## 34. FINAL ACCEPTANCE CRITERIA
+
+Prime Books is considered complete only when:
+
+- All frontend modules are implemented.
+- All backend modules are implemented.
+- All database migrations execute successfully.
+- Authentication works.
+- Multi-company functionality works.
+- All accounting transactions balance.
+- Sales and purchases work.
+- Banking and reconciliation work.
+- Inventory works.
+- Tax workflows work.
+- Payroll workflows work.
+- Financial reports are accurate.
+- Period locking works.
+- Prime Assist works with authorized data.
+- Roles and permissions work.
+- Notifications work.
+- Audit trails work.
+- Automated tests pass.
+- Production build succeeds.
+- Security checks are completed.
+- Deployment documentation is available.
+
+FINAL INSTRUCTION:
+
+Build PRIME BOOKS as a complete, secure, scalable, professional accounting and business management SaaS platform.
+
+Prioritize accounting accuracy, database integrity, security, real functionality, maintainability, and professional user experience.
+
+Do not stop after generating the UI. Implement the complete frontend-to-backend-to-database workflow for every module.
+
+Start by inspecting the existing project and producing a detailed implementation plan. Then begin implementing the actual application file by file.
